@@ -1,0 +1,17 @@
+{
+  "project_a": {
+    "features": "tabular only (24 features)",
+    "test_roc_auc": 0.7533,
+    "test_avg_precision": 0.0425
+  },
+  "project_b": {
+    "features": "tabular + graph (39 features total)",
+    "test_roc_auc": 0.7805,
+    "test_avg_precision": 0.1805
+  },
+  "lift": {
+    "auc_pp": 2.72,
+    "avg_precision": 0.138,
+    "conclusion": "Adding 15 graph / network features gives +2.72 pp AUC lift over the Project A baseline (positive lift). Top contributing graph features: merchant_fraud_rate, cust_fraud_rate, cust_hops_to_fraud."
+  }
+}

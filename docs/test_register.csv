@@ -1,0 +1,98 @@
+tc_id,category,description,function,status
+TC-01,split,training set ends before validation set starts,test_tc01_temporal_split_order,PASS
+TC-02,split,validation set ends before test set starts,test_tc02_val_before_test,PASS
+TC-03,split,train + val + test covers every row,test_tc03_no_data_loss,PASS
+TC-04,delayed-labels,isFraud is 0 for the most recent delay_days of training,test_tc04_delayed_labels_zero_in_window,PASS
+TC-05,delayed-labels,labels outside the delay window are not zeroed,test_tc05_full_labels_outside_delay_window,PASS
+TC-06,delayed-labels,delayed training set has ≤ fraud than full training set,test_tc06_delayed_fewer_fraud,PASS
+TC-07,split,naive train + naive test = full dataset,test_tc07_naive_split_covers_all,PASS
+TC-08,split,naive split is deterministic given the same seed,test_tc08_naive_split_random_seed_reproducible,PASS
+TC-09,features,output has the expected set of numeric columns,test_tc09_feature_matrix_expected_columns,PASS
+TC-10,features,log_amount ≥ 0 for all positive amounts,test_tc10_log_amount_positive,PASS
+TC-11,features,cvv_match is 0 or 1,test_tc11_cvv_match_binary,PASS
+TC-12,features,"hour is in [0, 23]",test_tc12_hour_range,PASS
+TC-13,features,cat_mappings contains all expected categorical columns,test_tc13_cat_mappings_saved,PASS
+TC-14,features,test features are encoded with training mappings (no future leakage),test_tc14_inference_uses_train_mappings,PASS
+TC-15,features,category unseen at training → encoded as -1,test_tc15_unknown_category_gives_minus_one,PASS
+TC-16,features,no infinite values in feature matrix,test_tc16_no_inf_in_features,PASS
+TC-17,features,no NaN values in feature matrix,test_tc17_no_nan_in_features,PASS
+TC-18,thresholds,find_thresholds returns expected keys,test_tc18_thresholds_dict_keys,PASS
+TC-19,thresholds,t_prevent is a valid probability (< 1),test_tc19_t_prevent_less_than_one,PASS
+TC-20,thresholds,t_allow < t_prevent always,test_tc20_t_allow_below_t_prevent,PASS
+TC-21,thresholds,"classify returns ALLOW, REVIEW, PREVENT",test_tc21_classify_returns_three_buckets,PASS
+TC-22,thresholds,scores below t_allow → ALLOW,test_tc22_classify_allow_below_t_allow,PASS
+TC-23,thresholds,scores at or above t_prevent → PREVENT,test_tc23_classify_prevent_above_t_prevent,PASS
+TC-24,thresholds,bucket counts sum to total,test_tc24_bucket_metrics_sum_to_total,PASS
+TC-25,thresholds,total fraud across buckets equals label sum,test_tc25_fraud_counts_consistent_with_labels,PASS
+TC-26,promotion,challenger is promoted when it beats champion by > MIN_AUC_IMPROVEMENT,test_tc26_promotion_when_challenger_better,PASS
+TC-27,promotion,challenger not promoted when AUC delta < MIN_AUC_IMPROVEMENT,test_tc27_no_promotion_when_delta_below_threshold,PASS
+TC-28,promotion,result dict contains all required keys,test_tc28_promotion_result_has_required_keys,PASS
+TC-29,promotion,reason field is a non-empty string,test_tc29_promotion_reason_is_string,PASS
+TC-30,integration,pipeline output files are present and non-empty,test_tc30_pipeline_outputs_exist,PASS
+TC-31,integration,results.json parses and contains expected top-level keys,test_tc31_results_json_valid,PASS
+TC-32,gap,naive AUC >= temporal AUC (naive always overstates or equals),test_tc32_naive_auc_above_temporal,PASS
+TC-33,integration,scores_test.csv has the expected number of rows,test_tc33_scores_csv_row_count,PASS
+TC-34,model,champion ROC-AUC is meaningfully above 0.50 (better than random),test_tc34_champion_auc_above_random,PASS
+TC-35,model,challenger ROC-AUC > 0.60,test_tc35_challenger_auc_above_random,PASS
+TC-36,serving parity,saved feature_names.json matches actual feature matrix columns,test_tc36_feature_names_parity,PASS
+TC-37,data,dataset_summary fraud count matches actual isFraud column,test_tc37_dataset_summary_fraud_counts_consistent,PASS
+TC-G01,columns,Output columns match GRAPH_FEATURE_COLS exactly,test_tc_g01_column_names_match_spec,PASS
+TC-G02,columns,No NaN or Inf values in feature matrix,test_tc_g02_no_null_values,PASS
+TC-G03,columns,Output index matches input DataFrame index,test_tc_g03_index_preserved,PASS
+TC-G04,columns,Output has the same number of rows as input,test_tc_g04_row_count_preserved,PASS
+TC-G05,entity_stats,Customer C1 tx_count equals C1 rows in training data,test_tc_g05_cust_tx_count_correct,PASS
+TC-G06,entity_stats,Customer C1 fraud_count = 3,test_tc_g06_cust_fraud_count_correct,PASS
+TC-G07,entity_stats,"All cust_fraud_rate values in [0, 1]",test_tc_g07_cust_fraud_rate_in_range,PASS
+TC-G08,entity_stats,Merchant M1 fraud rate > 0 (C1 committed fraud there),test_tc_g08_merchant_fraud_rate_m1_elevated,PASS
+TC-G09,entity_stats,Merchant M2 fraud rate less than merchant M1,test_tc_g09_clean_merchant_low_fraud_rate,PASS
+TC-G10,entity_stats,All card_tx_count values positive,test_tc_g10_card_tx_count_positive,PASS
+TC-G11,entity_stats,"Unknown customer gets global fraud rate, not NaN",test_tc_g11_unknown_entity_fallback,PASS
+TC-G12,graph_topology,All component sizes >= 1,test_tc_g12_component_size_at_least_one,PASS
+TC-G13,graph_topology,Fraud-associated customer node has hops_to_fraud == 0,test_tc_g13_fraud_customer_hops_zero,PASS
+TC-G14,graph_topology,Non-fraud customer may have hops > 0,test_tc_g14_clean_customer_nonzero_hops,PASS
+TC-G15,graph_topology,cust_hops_to_fraud and merchant_hops_to_fraud >= 0,test_tc_g15_hops_non_negative,PASS
+TC-G16,graph_topology,cust_fraud_neighbour is 0 or 1,test_tc_g16_cust_fraud_neighbour_flag_binary,PASS
+TC-G17,graph_topology,Merchant M2 is flagged: C1 (fraud) shops there,test_tc_g17_merchant_fraud_neighbour_m2_flagged,PASS
+TC-G18,graph_topology,Merchants visited by fraud customers have neighbour flag=1,test_tc_g18_all_fraud_customers_flag_their_merchants,PASS
+TC-G19,temporal,Builder fitted on subset does not leak future labels,test_tc_g19_fit_uses_only_training_labels,PASS
+TC-G20,temporal,Transforming rows with new entities does not raise,test_tc_g20_unseen_entity_does_not_raise,PASS
+TC-G21,temporal,transform returns exactly one row per input row,test_tc_g21_no_data_loss_in_transform,PASS
+TC-G22,api,build_graph_features returns builder + list of matching shapes,test_tc_g22_build_graph_features_returns_correct_shapes,PASS
+TC-G23,persistence,to_dict / from_dict round-trip produces identical features,test_tc_g23_serialise_and_restore,PASS
+TC-G24,api,transform() before fit() raises RuntimeError,test_tc_g24_transform_before_fit_raises,PASS
+TC-S01,velocity,Empty store returns 0 for all features,test_tc_s01_empty_store_returns_zeros,PASS
+TC-S02,velocity,A recent event is counted in all windows,test_tc_s02_single_event_counted_in_all_windows,PASS
+TC-S03,velocity,Event older than 1h excluded from 1h window,test_tc_s03_old_event_excluded_from_1h_window,PASS
+TC-S04,velocity,Event exactly at window boundary is excluded (strict <),test_tc_s04_event_at_exactly_window_boundary_excluded,PASS
+TC-S05,velocity,The as_of timestamp itself is excluded (feature uses prior events),test_tc_s05_current_tx_not_counted,PASS
+TC-S06,velocity,Multiple events within window are all counted and summed,test_tc_s06_multiple_events_summed,PASS
+TC-S07,velocity,Different card values have independent counts,test_tc_s07_different_entities_independent,PASS
+TC-S08,velocity,"all_features covers card, customer, merchant",test_tc_s08_all_features_returns_all_entity_types,PASS
+TC-S09,velocity,VELOCITY_FEATURE_COLS has 18 entries (3 entities × 3 windows × 2 metrics),test_tc_s09_velocity_feature_col_count,PASS
+TC-S10,velocity,clear() removes all recorded events,test_tc_s10_clear_resets_all_state,PASS
+TC-S11,velocity,Concurrent reads and writes do not raise,test_tc_s11_thread_safety_no_exception,PASS
+TC-S12,parity,assemble_features returns a dict,test_tc_s12_assemble_features_returns_dict,PASS
+TC-S13,parity,Serving feature names are a superset of training feature names,test_tc_s13_feature_names_match_training,PASS
+TC-S14,parity,cvv_match=1 when card/entered CVV match,test_tc_s14_cvv_match_flag_correct,PASS
+TC-S15,parity,cvv_match=0 when CVVs differ,test_tc_s15_cvv_mismatch_flag,PASS
+TC-S16,parity,"hour, dow, is_weekend, is_night derived correctly",test_tc_s16_time_features_correct,PASS
+TC-S17,parity,"Monday at noon is not weekend, not night",test_tc_s17_weekday_flag,PASS
+TC-S18,parity,amount_to_limit = amount / (credit_limit + 1),test_tc_s18_amount_ratio_features,PASS
+TC-S19,parity,feats_to_array returns array of length == n_features,test_tc_s19_feats_to_array_length,PASS
+TC-S20,parity,feats_to_array contains no NaN or Inf,test_tc_s20_feats_to_array_no_nan,PASS
+TC-S21,parity,Training path and serving path produce identical feature vectors,test_tc_s21_training_vs_serving_identical,PASS
+TC-S22,service,/health returns status=ok,test_tc_s22_health_endpoint_ok,PASS
+TC-S23,service,/score returns valid decision,test_tc_s23_score_endpoint_valid_decision,PASS
+TC-S24,service,/score response includes latency_ms,test_tc_s24_score_response_has_latency,PASS
+TC-S25,service,"score_champion is a probability in [0, 1]",test_tc_s25_score_champion_in_0_1,PASS
+TC-S26,service,/score/batch returns one result per input,test_tc_s26_batch_endpoint_returns_all_results,PASS
+TC-S27,service,/metrics returns Prometheus text,test_tc_s27_metrics_endpoint_returns_text,PASS
+TC-S28,service,Batch > 100 returns 400,test_tc_s28_batch_too_large_rejected,PASS
+TC-S29,parity,Training matrix equals the live API's features and scores for a synthetic sequence,test_tc_s29_training_matrix_equals_live_api_synthetic,PASS
+TC-S30,parity,"First 2,000 dataset rows: identical feature vectors, and live API scores match to 1e-6",test_tc_s30_training_matrix_equals_live_api_real_rows,PASS
+TC-S31,shadow,shadow=true returns the shadow score; the decision is the live model's,test_tc_s31_shadow_scores_without_changing_decision,PASS
+TC-S32,shadow,Without shadow=true (SHADOW_MODE=request) no shadow score is returned,test_tc_s32_no_shadow_score_unless_requested,PASS
+TC-S33,rollback,Default live model is version c (42 features); shadow is version a,test_tc_s33_default_live_model_is_promoted_velocity_model,PASS
+TC-S34,rollback,MODEL_VERSION=a restarts the service on the Project A model,test_tc_s34_rollback_by_environment_variable,PASS
+TC-S35,rollback,An unknown MODEL_VERSION fails fast instead of serving a wrong model,test_tc_s35_unknown_model_version_refuses_to_start,PASS
+TC-S36,velocity,"featurise_and_record: first event sees 0, second sees 1, same card",test_tc_s36_transaction_never_counts_towards_itself,PASS

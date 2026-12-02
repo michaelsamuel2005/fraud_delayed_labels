@@ -1,0 +1,11 @@
+# Pin the rule set so CI does not change when ruff's defaults change.
+target-version = "py311"
+
+[lint]
+select = ["E4", "E7", "E9", "F"]
+ignore = ["E501", "F401"]
+
+[lint.per-file-ignores]
+# tests and runners put the project root on sys.path before importing it
+"tests/*" = ["E402"]
+"src/pipeline*.py" = ["E402"]

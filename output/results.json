@@ -1,0 +1,145 @@
+{
+  "dataset": {
+    "source": "Capital One public DS challenge dataset (2020)",
+    "url": "https://github.com/CapitalOneRecruiting/DS",
+    "total_transactions": 786363,
+    "fraud_transactions": 12417,
+    "fraud_rate_pct": 1.579,
+    "date_range": "2016-01-01 to 2016-12-30"
+  },
+  "split_summary": {
+    "train_delayed": {
+      "n": 538529,
+      "fraud": 7761,
+      "fraud_pct": 1.44,
+      "start": "2016-01-01",
+      "end": "2016-09-12"
+    },
+    "train_full": {
+      "n": 538529,
+      "fraud": 8746,
+      "fraud_pct": 1.62,
+      "start": "2016-01-01",
+      "end": "2016-09-12"
+    },
+    "val": {
+      "n": 81434,
+      "fraud": 1216,
+      "fraud_pct": 1.49,
+      "start": "2016-09-12",
+      "end": "2016-10-18"
+    },
+    "test": {
+      "n": 166400,
+      "fraud": 2455,
+      "fraud_pct": 1.48,
+      "start": "2016-10-19",
+      "end": "2016-12-30"
+    },
+    "naive_train": {
+      "n": 550454,
+      "fraud": 8674,
+      "fraud_pct": 1.58,
+      "start": "2016-01-01",
+      "end": "2016-12-30"
+    },
+    "naive_test": {
+      "n": 235909,
+      "fraud": 3743,
+      "fraud_pct": 1.59,
+      "start": "2016-01-01",
+      "end": "2016-12-30"
+    }
+  },
+  "naive_vs_temporal": {
+    "naive_split": {
+      "test_roc_auc": 0.7756,
+      "test_avg_prec": 0.0591,
+      "train_roc_auc": 0.8952,
+      "note": "Random 70/30 split; test set leaks future transactions into training."
+    },
+    "temporal_split_delayed_labels": {
+      "test_roc_auc": 0.7533,
+      "test_avg_prec": 0.0425,
+      "note": "Train on first 70% of time; labels hidden for last 30 days of training window."
+    },
+    "auc_overstatement_pp": 2.23,
+    "conclusion": "Naive random split overstates ROC-AUC by 2.23 percentage points. This occurs because: (1) future transactions are included in the training set (data leakage); (2) labels for recent purchases are revealed early (chargeback delay ignored).  A fraud model evaluated on a random split will appear better than it performs in production."
+  },
+  "champion_lgbm": {
+    "roc_auc": 0.7533,
+    "avg_precision": 0.0425,
+    "n": 166400,
+    "fraud": 2455,
+    "val_auc": 0.7541,
+    "best_round": 71,
+    "params": {
+      "objective": "binary",
+      "metric": "auc",
+      "learning_rate": 0.05,
+      "num_leaves": 127,
+      "min_child_samples": 50,
+      "feature_fraction": 0.8,
+      "bagging_fraction": 0.8,
+      "bagging_freq": 1,
+      "lambda_l1": 0.1,
+      "lambda_l2": 0.1,
+      "verbose": -1,
+      "n_jobs": -1,
+      "seed": 42,
+      "num_iterations": 1000
+    }
+  },
+  "challenger_torch": {
+    "roc_auc": 0.7505,
+    "avg_precision": 0.0468,
+    "n": 166400,
+    "fraud": 2455,
+    "best_val_auc": 0.7671,
+    "architecture": "MLP: continuous BN \u2192 [512 BN ReLU drop0.3] \u2192 [256 BN ReLU drop0.3] \u2192 1, entity embeddings for 6 categoricals"
+  },
+  "thresholds": {
+    "t_prevent": 0.003640823394537748,
+    "t_allow": 0.001109900741204812,
+    "precision_at_prevent": 0.1590909090909091,
+    "recall_at_prevent": 0.005756578947368421,
+    "fraud_rate_below_allow": 0.00497791488466662,
+    "pct_allowed": 0.5254439177739028
+  },
+  "bucket_distribution_test": {
+    "ALLOW": {
+      "n": 88840,
+      "pct": 53.4,
+      "fraud": 458,
+      "genuine": 88382,
+      "fraud_rate": 0.52
+    },
+    "REVIEW": {
+      "n": 77449,
+      "pct": 46.5,
+      "fraud": 1981,
+      "genuine": 75468,
+      "fraud_rate": 2.56
+    },
+    "PREVENT": {
+      "n": 111,
+      "pct": 0.1,
+      "fraud": 16,
+      "genuine": 95,
+      "fraud_rate": 14.41
+    }
+  },
+  "promotion_decision": {
+    "promoted": false,
+    "reason": "AUC delta -0.0028 does not exceed threshold 0.002. Champion retained.",
+    "champion_auc": 0.7533,
+    "challenger_auc": 0.7505,
+    "auc_delta": -0.0028,
+    "champion_precision_at_review_rate": 0.0466,
+    "challenger_precision_at_review_rate": 0.0516,
+    "review_rate_used": 0.1,
+    "condition_1_auc_improvement": false,
+    "condition_2_precision_at_review": true
+  },
+  "runtime_seconds": 213.3
+}

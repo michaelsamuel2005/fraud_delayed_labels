@@ -1,0 +1,100 @@
+{
+  "model": "LightGBM, 24 tabular + 18 velocity features, Project A split and parameters",
+  "feature_code": "app.feature_serving.featurise_and_record (shared with the service)",
+  "replay_seconds": 142.2,
+  "velocity_model": {
+    "val_auc": 0.7585,
+    "test_roc_auc": 0.7586,
+    "test_avg_precision": 0.0479,
+    "best_round": 60
+  },
+  "project_a_champion": {
+    "test_roc_auc": 0.7533
+  },
+  "promotion": {
+    "promoted": true,
+    "reason": "Challenger ROC-AUC 0.7586 beats champion 0.7533 by 0.0053 (>0.002); challenger precision at 10% review rate 0.050 \u2265 champion 0.047.",
+    "champion_auc": 0.7533,
+    "challenger_auc": 0.7586,
+    "auc_delta": 0.0053,
+    "champion_precision_at_review_rate": 0.0466,
+    "challenger_precision_at_review_rate": 0.0497,
+    "review_rate_used": 0.1,
+    "condition_1_auc_improvement": true,
+    "condition_2_precision_at_review": true
+  },
+  "thresholds": {
+    "t_prevent": 0.011887649438353111,
+    "t_allow": 0.0015401094268379008,
+    "precision_at_prevent": 0.6,
+    "recall_at_prevent": 0.0024671052631578946,
+    "fraud_rate_below_allow": 0.004988237344253725,
+    "pct_allowed": 0.5637448731488076
+  },
+  "bucket_distribution_test": {
+    "ALLOW": {
+      "n": 95415,
+      "pct": 57.3,
+      "fraud": 500,
+      "genuine": 94915,
+      "fraud_rate": 0.52
+    },
+    "REVIEW": {
+      "n": 70978,
+      "pct": 42.7,
+      "fraud": 1953,
+      "genuine": 69025,
+      "fraud_rate": 2.75
+    },
+    "PREVENT": {
+      "n": 7,
+      "pct": 0.0,
+      "fraud": 2,
+      "genuine": 5,
+      "fraud_rate": 28.57
+    }
+  },
+  "top_features": [
+    {
+      "feature": "amount",
+      "gain": 24301.0
+    },
+    {
+      "feature": "posEntryMode",
+      "gain": 16884.0
+    },
+    {
+      "feature": "month",
+      "gain": 11978.0
+    },
+    {
+      "feature": "merchant_amount_168h",
+      "gain": 11921.0
+    },
+    {
+      "feature": "merchant_amount_24h",
+      "gain": 6462.0
+    },
+    {
+      "feature": "current_balance",
+      "gain": 6123.0
+    },
+    {
+      "feature": "card_count_168h",
+      "gain": 5919.0
+    },
+    {
+      "feature": "merchant_count_168h",
+      "gain": 5824.0
+    },
+    {
+      "feature": "customer_count_168h",
+      "gain": 5515.0
+    },
+    {
+      "feature": "card_present",
+      "gain": 5407.0
+    }
+  ],
+  "runtime_seconds": 202.6
+}

@@ -1,0 +1,102 @@
+{
+  "dataset_summary": {
+    "train_delayed": {
+      "n": 538529,
+      "fraud": 7761,
+      "fraud_pct": 1.44,
+      "start": "2016-01-01",
+      "end": "2016-09-12"
+    },
+    "train_full": {
+      "n": 538529,
+      "fraud": 8746,
+      "fraud_pct": 1.62,
+      "start": "2016-01-01",
+      "end": "2016-09-12"
+    },
+    "val": {
+      "n": 81434,
+      "fraud": 1216,
+      "fraud_pct": 1.49,
+      "start": "2016-09-12",
+      "end": "2016-10-18"
+    },
+    "test": {
+      "n": 166400,
+      "fraud": 2455,
+      "fraud_pct": 1.48,
+      "start": "2016-10-19",
+      "end": "2016-12-30"
+    },
+    "naive_train": {
+      "n": 550454,
+      "fraud": 8674,
+      "fraud_pct": 1.58,
+      "start": "2016-01-01",
+      "end": "2016-12-30"
+    },
+    "naive_test": {
+      "n": 235909,
+      "fraud": 3743,
+      "fraud_pct": 1.59,
+      "start": "2016-01-01",
+      "end": "2016-12-30"
+    }
+  },
+  "feature_counts": {
+    "tabular": 24,
+    "graph": 15,
+    "total": 39
+  },
+  "graph_stats": {
+    "nodes": 7414,
+    "edges": 164016,
+    "unique_customers": 4952,
+    "unique_merchants": 2462
+  },
+  "champion_b_lgbm": {
+    "roc_auc": 0.7805,
+    "avg_precision": 0.1805,
+    "n": 166400,
+    "fraud": 2455,
+    "val_auc": 0.7703,
+    "best_round": 25
+  },
+  "lift_vs_project_a": {
+    "auc_pp": 2.72,
+    "avg_precision": 0.138,
+    "conclusion": "Adding 15 graph / network features gives +2.72 pp AUC lift over the Project A baseline (positive lift). Top contributing graph features: merchant_fraud_rate, cust_fraud_rate, cust_hops_to_fraud."
+  },
+  "thresholds": {
+    "t_prevent": 0.03386493856124828,
+    "t_allow": 0.005992853991618639,
+    "precision_at_prevent": 0.6018099547511312,
+    "recall_at_prevent": 0.109375,
+    "fraud_rate_below_allow": 0.0049982228540963215,
+    "pct_allowed": 0.5527912174276101
+  },
+  "bucket_distribution_test": {
+    "ALLOW": {
+      "n": 93226,
+      "pct": 56.0,
+      "fraud": 471,
+      "genuine": 92755,
+      "fraud_rate": 0.51
+    },
+    "REVIEW": {
+      "n": 72639,
+      "pct": 43.7,
+      "fraud": 1699,
+      "genuine": 70940,
+      "fraud_rate": 2.34
+    },
+    "PREVENT": {
+      "n": 535,
+      "pct": 0.3,
+      "fraud": 285,
+      "genuine": 250,
+      "fraud_rate": 53.27
+    }
+  },
+  "runtime_seconds": 62.6
+}

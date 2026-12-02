@@ -1,0 +1,16 @@
+{
+  "host": "http://localhost:8000",
+  "concurrency": 20,
+  "warmup_requests": 20,
+  "n_requests": 1000,
+  "n_failures": 0,
+  "fail_pct": 0.0,
+  "median_ms": 23.7,
+  "p95_ms": 32.3,
+  "p99_ms": 38.4,
+  "max_ms": 43.3,
+  "sla_ms": 300,
+  "p50_sla_met": true,
+  "p99_sla_met": true,
+  "sla_verdict": "PASS"
+}

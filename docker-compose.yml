@@ -1,0 +1,75 @@
+version: "3.9"
+
+# ── Fraud scoring service — docker compose ────────────────────────────────
+#
+# Standard (in-memory velocity):
+#   docker compose up --build
+#
+# With Redis velocity store:
+#   docker compose --profile redis up --build
+#
+# Load test (after service is up):
+#   docker compose --profile loadtest up
+# ──────────────────────────────────────────────────────────────────────────
+
+services:
+
+  # ─── Scoring service: live model c, shadow model a (in-process) ───────
+  # Rollback:  MODEL_VERSION=a docker compose up -d scorer
+  scorer:
+    build: .
+    image: fraud-scorer:latest
+    container_name: fraud-scorer
+    ports:
+      - "8000:8000"
+    environment:
+      MODEL_VERSION: "${MODEL_VERSION:-c}"
+      SHADOW_MODE: "${SHADOW_MODE:-request}"
+      VELOCITY_STORE: "${VELOCITY_STORE:-memory}"
+      REDIS_URL: "redis://redis:6379/0"
+    depends_on:
+      redis:
+        condition: service_started
+        required: false
+    healthcheck:
+      test: ["CMD", "python3", "-c",
+             "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+  # ─── Redis (optional velocity store) ─────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: fraud-redis
+    ports:
+      - "6379:6379"
+    command: redis-server --maxmemory 256mb --maxmemory-policy allkeys-lru
+    profiles:
+      - redis
+    restart: unless-stopped
+
+  # ─── Load test ────────────────────────────────────────────────────────
+  loadtest:
+    image: locustio/locust:2.29.0
+    container_name: fraud-loadtest
+    ports:
+      - "8089:8089"
+    volumes:
+      - ./locustfile.py:/mnt/locust/locustfile.py
+    command: >
+      -f /mnt/locust/locustfile.py
+      --host http://scorer:8000
+      --headless
+      --users 50
+      --spawn-rate 10
+      --run-time 60s
+      --csv /mnt/locust/results
+      --html /mnt/locust/report.html
+    depends_on:
+      - scorer
+    profiles:
+      - loadtest
+    restart: "no"

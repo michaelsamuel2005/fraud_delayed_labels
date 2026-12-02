@@ -1,0 +1,1 @@
+["hour", "dow", "month", "is_weekend", "is_night", "amount", "log_amount", "credit_limit", "available_money", "current_balance", "amount_to_limit", "amount_to_available", "utilisation", "cvv_match", "card_present", "exp_key_in_match", "pos_on_premises", "recurring", "merchantCategoryCode", "posEntryMode", "posConditionCode", "transactionType", "acqCountry", "merchantCountryCode"]

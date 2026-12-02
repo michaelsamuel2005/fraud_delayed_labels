@@ -1,0 +1,15 @@
+{
+  "naive_split": {
+    "test_roc_auc": 0.7756,
+    "test_avg_prec": 0.0591,
+    "train_roc_auc": 0.8952,
+    "note": "Random 70/30 split; test set leaks future transactions into training."
+  },
+  "temporal_split_delayed_labels": {
+    "test_roc_auc": 0.7533,
+    "test_avg_prec": 0.0425,
+    "note": "Train on first 70% of time; labels hidden for last 30 days of training window."
+  },
+  "auc_overstatement_pp": 2.23,
+  "conclusion": "Naive random split overstates ROC-AUC by 2.23 percentage points. This occurs because: (1) future transactions are included in the training set (data leakage); (2) labels for recent purchases are revealed early (chargeback delay ignored).  A fraud model evaluated on a random split will appear better than it performs in production."
+}
